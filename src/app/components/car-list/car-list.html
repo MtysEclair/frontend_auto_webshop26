@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <div class="nav-logo">AutoWebshop 🚗</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Kezdőlap</a></li>
+    <li><a href="#">Eladó autók</a></li>
+    <li><a href="#">Rólunk</a></li>
+    <li><a href="#">Kapcsolat</a></li>
+  </ul>
+</nav>
+
+<div class="main-content">
+  <h1 class="page-title">Eladó autók</h1>
+  <p class="car-count">Autók száma: <strong>{{ cars.length }}</strong> db</p>
+
+  <div class="card-grid">
+    <div class="card" *ngFor="let car of cars">
+      <div class="card-image-wrapper">
+        <img [src]="car.image || 'https://via.placeholder.com/300x200?text=Nincs+kép'" [alt]="car.brand">
+      </div>
+      
+      <div class="card-body">
+        <h2 class="card-title">{{ car.brand }} <span class="model">{{ car.model }}</span></h2>
+        
+        <div class="card-details">
+          <p><strong>Üzemanyag:</strong> {{ car.fuel }}</p>
+          <p><strong>Teljesítmény:</strong> {{ car.powerHp }} LE</p>
+          <p><strong>Futott km:</strong> {{ car.mileageKm | number }} km</p>
+        </div>
+
+        <div class="card-prices">
+          <p class="old-price" *ngIf="car.salePrice">Ár: {{ car.price | number:'1.0-0' }} Ft</p>
+          <p class="current-price">
+            {{ car.salePrice ? 'Akciós ár: ' : 'Ár: ' }} 
+            <span>{{ (car.salePrice || car.price) | number:'1.0-0' }} Ft</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
